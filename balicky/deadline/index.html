@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poslední záchrana: Deadline za 24 h – VŠ efektivně v286</title>
+  <meta name="description" content="Prémiový balíček Poslední záchrana: Deadline za 24 h pro studenty, kteří potřebují rychle dokončit obhajitelnou závěrečnou práci." />
+  <style>
+    :root {
+      --bg: #050712;
+      --bg2: #090d1b;
+      --ink: #f7f4ff;
+      --muted: #b4acc5;
+      --muted2: #7d7690;
+      --line: rgba(219, 199, 255, .16);
+      --line2: rgba(255, 143, 214, .22);
+      --blue: #34a9ff;
+      --blue2: #2e63ff;
+      --violet: #a76bff;
+      --magenta: #ff4fa3;
+      --rose: #d96c92;
+      --panel: rgba(12, 15, 31, .70);
+      --font: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --display: "Segoe UI Variable Display", "Segoe UI Variable", Inter, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 80% 11%, rgba(112, 45, 255, .20), transparent 34%),
+        radial-gradient(circle at 82% 42%, rgba(255, 58, 153, .12), transparent 34%),
+        radial-gradient(circle at 8% 0%, rgba(44, 135, 255, .12), transparent 32%),
+        linear-gradient(180deg, #040711 0%, #070914 44%, #050814 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .34;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.06) 0 1px, transparent 1.4px);
+      background-size: 72px 72px, 72px 72px, 5px 5px;
+      mask-image: linear-gradient(180deg, black, transparent 78%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      background:
+        radial-gradient(circle at 78% 26%, rgba(87, 144, 255, .22), transparent 15%),
+        radial-gradient(circle at 78% 29%, rgba(255, 61, 184, .16), transparent 23%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px);
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .shell {
+      width: min(1500px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 18px 0;
+      background: linear-gradient(180deg, rgba(3, 6, 15, .94), rgba(3, 6, 15, .70));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: saturate(1.08) brightness(1.05);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #5fe8ff, #9369ff);
+      box-shadow: 0 0 28px rgba(103, 214, 255, .80);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav a {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.025);
+      color: #d8def0;
+      font-size: 14px;
+      font-weight: 780;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .nav a:hover {
+      transform: translateY(-1px);
+      border-color: rgba(95, 222, 255, .36);
+      background: rgba(255,255,255,.06);
+    }
+
+    .cart {
+      gap: 10px;
+      border-color: rgba(105, 227, 255, .24) !important;
+      background: linear-gradient(135deg, rgba(35, 126, 255, .16), rgba(184, 77, 255, .10)) !important;
+    }
+
+    .hero {
+      position: relative;
+      padding: 78px 0 52px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(560px, .92fr);
+      gap: 76px;
+      align-items: center;
+    }
+
+    .overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      color: #6fe8ff;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .overline::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, #68e8ff, transparent);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: var(--display);
+      font-size: clamp(58px, 5.7vw, 104px);
+      line-height: .94;
+      letter-spacing: -.047em;
+      font-weight: 650;
+      color: #fffdf9;
+      text-shadow: 0 12px 46px rgba(0,0,0,.48);
+    }
+
+    .gradient-line {
+      display: block;
+      font-family: var(--display);
+      background: linear-gradient(100deg, #f2eaff 0%, #a86bff 34%, #ff73b8 68%, #63d9ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -.04em;
+      font-weight: 610;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      width: min(760px, 118%);
+      max-width: none;
+      margin: 28px 0 0;
+      color: #c3cad8;
+      font-size: 17px;
+      line-height: 1.52;
+      letter-spacing: -.02em;
+    }
+
+    .offer-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      min-width: 170px;
+      font-family: var(--display);
+      font-size: clamp(46px, 4vw, 70px);
+      line-height: .94;
+      color: #fff8f0;
+      letter-spacing: -.04em;
+      font-weight: 610;
+      text-shadow:
+        0 0 26px rgba(255, 83, 174, .28),
+        0 14px 46px rgba(0,0,0,.45);
+      position: relative;
+    }
+
+    .price::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 34px;
+      bottom: -12px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff58b7, transparent);
+      box-shadow: 0 0 18px rgba(255, 87, 184, .70);
+    }
+
+    .cta {
+      min-height: 66px;
+      padding: 0 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      color: #020713;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -.035em;
+      background: linear-gradient(135deg, #52c9ff 0%, #2877ff 55%, #2b58ff 100%);
+      box-shadow:
+        0 24px 70px rgba(38, 111, 255, .30),
+        inset 0 1px 0 rgba(255,255,255,.34);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 30px 84px rgba(50, 135, 255, .40),
+        inset 0 1px 0 rgba(255,255,255,.38);
+    }
+
+    .cart-btn {
+      min-height: 60px;
+      padding: 0 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(214, 214, 255, .24);
+      color: #dce4f3;
+      background: rgba(255,255,255,.028);
+      font-weight: 760;
+      font-size: 15px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 112, 198, .42);
+      background: rgba(255,255,255,.055);
+    }
+
+    .cart-btn-primary {
+      min-height: 66px;
+      padding: 0 40px;
+      color: #f8fbff;
+      border-color: rgba(88, 194, 255, .42);
+      background:
+        linear-gradient(135deg, rgba(57, 149, 255, .20), rgba(174, 80, 255, .12)),
+        rgba(255,255,255,.038);
+      box-shadow:
+        0 24px 70px rgba(44, 114, 255, .18),
+        inset 0 1px 0 rgba(255,255,255,.13);
+      font-size: 17px;
+      font-weight: 880;
+    }
+
+    .micro-row {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      color: #a4acbd;
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .micro-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .micro-row i {
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      color: #9e7aff;
+      font-style: normal;
+      filter: drop-shadow(0 0 14px rgba(155, 116, 255, .45));
+    }
+
+    .clock-panel {
+      position: relative;
+      min-height: 540px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .clock-panel::before {
+      content: "";
+      position: absolute;
+      width: min(820px, 124%);
+      height: min(720px, 112%);
+      background:
+        radial-gradient(ellipse at 39% 48%, rgba(35, 106, 255, .22), transparent 44%),
+        radial-gradient(ellipse at 67% 48%, rgba(255, 57, 177, .19), transparent 45%),
+        radial-gradient(ellipse at 52% 74%, rgba(123, 73, 255, .12), transparent 48%);
+      filter: blur(42px);
+      opacity: .88;
+      z-index: -2;
+    }
+
+    .clock-panel::after {
+      content: "";
+      position: absolute;
+      inset: 4% -8%;
+      background:
+        linear-gradient(90deg, transparent, rgba(48, 119, 255, .055) 35%, rgba(255, 65, 178, .05) 68%, transparent),
+        radial-gradient(ellipse at 50% 54%, rgba(7, 10, 26, .58), transparent 69%);
+      filter: blur(22px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .clock-orb {
+      position: relative;
+      width: min(620px, 100%);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      filter:
+        drop-shadow(0 0 30px rgba(45, 119, 255, .25))
+        drop-shadow(0 0 58px rgba(255, 62, 178, .18));
+      transform: translateX(-1%) translateY(2%);
+    }
+
+    .clock-orb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      image-rendering: auto;
+      transform: translateZ(0);
+      filter: saturate(1.05) contrast(1.03) brightness(1.025);
+      mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 5%, #000 18% 82%, rgba(0,0,0,.28) 95%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,.36) 5%, #000 17% 83%, rgba(0,0,0,.30) 95%, transparent 100%);
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 5%, #000 18% 82%, rgba(0,0,0,.28) 95%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,.36) 5%, #000 17% 83%, rgba(0,0,0,.30) 95%, transparent 100%);
+      mask-composite: intersect;
+      -webkit-mask-composite: source-in;
+    }
+
+    .clock-orb::before {
+      content: "";
+      position: absolute;
+      inset: 13%;
+      border-radius: 50%;
+      border: 1px solid rgba(205, 232, 255, .10);
+      box-shadow:
+        inset 0 0 38px rgba(34, 95, 255, .10),
+        0 0 42px rgba(255, 71, 184, .09);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .clock-orbit {
+      position: absolute;
+      inset: 14.2%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 4;
+      animation: orbitLight 5.6s linear infinite;
+    }
+
+    .clock-orbit::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: #fff2ff;
+      box-shadow:
+        0 0 7px #fff,
+        0 0 17px rgba(255, 77, 199, .98),
+        0 0 32px rgba(88, 179, 255, .68);
+    }
+
+    .clock-orbit::after {
+      content: "";
+      position: absolute;
+      inset: -2.4%;
+      border-radius: 50%;
+      background: conic-gradient(from 82deg, transparent 0 81%, rgba(255, 90, 202, .62) 88%, rgba(96, 188, 255, .40) 93%, transparent 99% 100%);
+      filter: blur(6px);
+      opacity: .68;
+      mask-image: radial-gradient(circle, transparent 0 94%, #000 95.2% 97.4%, transparent 98.5%);
+      -webkit-mask-image: radial-gradient(circle, transparent 0 94%, #000 95.2% 97.4%, transparent 98.5%);
+    }
+
+    @keyframes orbitLight {
+      to { transform: rotate(360deg); }
+    }
+
+    .orb-shadow {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 30px;
+      height: 94px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, rgba(43, 125, 255, .32), transparent 42%),
+        radial-gradient(ellipse at 70% 52%, rgba(255, 72, 172, .38), transparent 48%);
+      filter: blur(20px);
+      opacity: .74;
+      z-index: -1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clock-orbit {
+        animation: none;
+        transform: rotate(42deg);
+      }
+    }
+
+    .situations {
+      padding: 62px 0 34px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 0 0 30px;
+      color: #fbf7ff;
+      font-family: var(--display);
+      font-size: clamp(27px, 2.25vw, 41px);
+      font-weight: 630;
+      letter-spacing: -.032em;
+      text-align: center;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      width: min(24vw, 260px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .scenario {
+      min-height: 250px;
+      padding: 34px;
+      border-radius: 18px;
+      border: 1px solid rgba(196, 203, 255, .18);
+      background:
+        radial-gradient(circle at 76% 0%, rgba(152, 91, 255, .16), transparent 44%),
+        linear-gradient(180deg, rgba(18, 24, 48, .64), rgba(9, 13, 28, .56));
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .icon-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #b58fff;
+      border: 1px solid rgba(129, 132, 255, .34);
+      background: radial-gradient(circle at 50% 50%, rgba(91, 62, 255, .22), rgba(0,0,0,.16));
+      box-shadow: 0 0 34px rgba(159, 88, 255, .24);
+      font-size: 32px;
+    }
+
+    .scenario h3 {
+      margin: 0;
+      font-family: var(--display);
+      color: #fff9ff;
+      font-size: clamp(24px, 2vw, 33px);
+      line-height: 1.12;
+      font-weight: 620;
+      letter-spacing: -.028em;
+      text-align: center;
+    }
+
+    .scenario p {
+      margin: 18px auto 0;
+      max-width: 330px;
+      color: #b6becd;
+      font-size: 15px;
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    .process {
+      padding: 44px 0 74px;
+    }
+
+    .process-title {
+      margin: 0 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      color: #fbf7ff;
+      font-family: var(--display);
+      font-size: 29px;
+      font-weight: 620;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .process-title::before,
+    .process-title::after {
+      content: "";
+      width: min(28vw, 290px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.20), transparent);
+    }
+
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-bottom: 34px;
+    }
+
+    .steps::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(164, 111, 255, .45), rgba(255, 83, 184, .32), transparent);
+      z-index: -1;
+    }
+
+    .step {
+      min-height: 164px;
+      padding: 38px 28px 28px 98px;
+      border-radius: 18px;
+      border: 1px solid rgba(196, 203, 255, .18);
+      background: rgba(10, 15, 32, .56);
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .step strong {
+      position: absolute;
+      left: 26px;
+      top: 28px;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #f9f0ff;
+      font-family: var(--display);
+      font-size: 31px;
+      font-weight: 620;
+      border: 1px solid rgba(139, 111, 255, .45);
+      background: radial-gradient(circle, rgba(101, 76, 255, .24), rgba(0,0,0,.20));
+      box-shadow: 0 0 28px rgba(184, 76, 255, .30);
+    }
+
+    .step p {
+      margin: 0;
+      color: #c3c9d7;
+      font-size: 16px;
+      line-height: 1.44;
+      letter-spacing: -.015em;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(196, 203, 255, .18);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(255, 70, 188, .12), transparent 38%),
+        rgba(9, 14, 30, .58);
+      overflow: hidden;
+    }
+
+    .benefit {
+      min-height: 130px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 18px;
+      align-items: center;
+      border-right: 1px solid rgba(255,255,255,.10);
+    }
+
+    .benefit:last-child { border-right: 0; }
+
+    .benefit i {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: #bd78ff;
+      font-size: 28px;
+      font-style: normal;
+      filter: drop-shadow(0 0 18px rgba(188, 101, 255, .42));
+    }
+
+    .benefit b {
+      display: block;
+      color: #fff7ff;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 620;
+      letter-spacing: -.018em;
+    }
+
+    .benefit span {
+      display: block;
+      margin-top: 6px;
+      color: #969fb2;
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid,
+      .scenario-grid,
+      .steps,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .clock-panel {
+        min-height: 420px;
+      }
+
+      .clock-orb {
+        width: min(430px, 88%);
+      }
+
+      .benefit {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.10);
+      }
+
+      .benefit:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 30px, 1500px);
+      }
+
+      .nav a:not(.cart) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      h1 {
+        font-size: clamp(46px, 14vw, 72px);
+      }
+
+      .hero-copy {
+        width: 100%;
+        font-size: 16px;
+      }
+
+      .cta,
+      .cart-btn {
+        width: 100%;
+      }
+
+      .scenario,
+      .step,
+      .benefit {
+        padding: 24px;
+      }
+
+      .step {
+        padding-left: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="VŠ efektivně">
+        <img src="../../assets/logo-drone.png" alt="VŠ efektivně">
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Navigace">
+        <a href="../../index.html#selector">Balíčky</a>
+        <a href="#process">Jak to funguje</a>
+        <a href="#situations">Pro koho</a>
+        <a class="cart" href="#cart">🛒 Košík (0)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="overline">Balíček / deadline</p>
+          <h1>Poslední záchrana <span class="gradient-line">Deadline za 24 h</span></h1>
+          <p class="hero-copy">Balíček je určen pro všechny, kteří prostě už nestíhají. Jestli mají odevzdávat zítra, pozítří nebo za týden, to není podstatné. Pokud cítíte, že to fakt nestíháte, tento balíček značně zrychlí vaši práci a vůbec se nemusíte stresovat.</p>
+
+          <div class="offer-row">
+            <div class="price">599 Kč</div>
+            <a class="cart-btn cart-btn-primary" href="#cart"><span aria-hidden="true">🛒</span> Přidat do košíku</a>
+          </div>
+
+          <div class="micro-row" aria-label="Hlavní výhody">
+            <span><i>↯</i> Okamžité použití</span>
+            <span><i>✓</i> Praktické a ověřené</span>
+            <span><i>⌂</i> Určeno pro posledňáčky</span>
+          </div>
+        </div>
+
+        <div class="clock-panel" aria-hidden="true">
+          <div class="clock-orb">
+            <img src="../../assets/deadline-24h-clock-premium.png" alt="">
+            <span class="clock-orbit"></span>
+          </div>
+          <div class="orb-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="situations" class="situations">
+      <div class="shell">
+        <h2 class="section-title">Pro každou situaci</h2>
+        <div class="scenario-grid">
+          <article class="scenario">
+            <div class="icon-ring">▤</div>
+            <h3>Nemám nic</h3>
+            <p>Nevadí. Balíček vás provede od začátku až do konce celé práce.</p>
+          </article>
+
+          <article class="scenario">
+            <div class="icon-ring">♟</div>
+            <h3>Mám část práce, ale zbytek nestíhám</h3>
+            <p>I to je v pořádku. Ukáže vám, jak navázat na to, co už máte, a rychle pokračovat dál.</p>
+          </article>
+
+          <article class="scenario">
+            <div class="icon-ring">◎</div>
+            <h3>Schází mi jen konkrétní část</h3>
+            <p>Ať už chybí výsledky, statistika, metodika, závěr nebo úvod, balíček pomůže právě tam, kde potřebujete.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="shell">
+        <h2 class="process-title">Průběh</h2>
+
+        <div class="steps">
+          <article class="step">
+            <strong>1</strong>
+            <p>Vezmete svou čistou šablonu nebo rozpracovanou práci a otevřete balíček. Ten vás přesně nasměruje, kde a jak začít.</p>
+          </article>
+
+          <article class="step">
+            <strong>2</strong>
+            <p>Krok po kroku se budete držet instrukcí. Budete si moci také vybírat z příkladů a metod podle vašeho tématu.</p>
+          </article>
+
+          <article class="step">
+            <strong>3</strong>
+            <p>Vše je nastaveno tak, abyste měli práci extrémně rychle hotovou a obhajitelnou.</p>
+          </article>
+        </div>
+
+        <div class="benefits" aria-label="Shrnutí výhod">
+          <div class="benefit"><i>ϟ</i><div><b>Rychlý postup</b><span>Žádné zbytečné obkličky. Jdete rovnou k výsledku.</span></div></div>
+          <div class="benefit"><i>✓</i><div><b>Jasné kroky</b><span>Přehledný návod vás provede celým procesem.</span></div></div>
+          <div class="benefit"><i>◇</i><div><b>Obhajitelný výsledek</b><span>Práce připravená tak, aby dávala smysl vám i komisi.</span></div></div>
+          <div class="benefit"><i>✺</i><div><b>AI chytře zapojená</b><span>Efektivně použité AI nástroje, aby vše bylo rychlé.</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
